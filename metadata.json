@@ -1,0 +1,6 @@
+{
+  "name": "SRSS Truck and Trailer",
+  "description": "24/7 mobile heavy-duty truck and trailer repair, emergency roadside assistance, and scheduled on-site maintenance based in Brampton, Ontario.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

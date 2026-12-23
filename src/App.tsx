@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
 import { initAnalytics } from './lib/analytics';
 import { BUSINESS } from './data/business';
 import { Header } from './components/Header';
@@ -86,8 +86,11 @@ export default function App() {
     return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
   }, []);
 
+  const isFileProtocol = typeof window !== 'undefined' && window.location.protocol === 'file:';
+  const Router = isFileProtocol ? HashRouter : BrowserRouter;
+
   return (
-    <BrowserRouter>
+    <Router>
       <ScrollToTop />
       <div className="min-h-screen flex flex-col bg-white text-[#101418]">
         {quotaExceeded && (
@@ -223,6 +226,6 @@ export default function App() {
         </main>
         <Footer />
       </div>
-    </BrowserRouter>
+    </Router>
   );
 }

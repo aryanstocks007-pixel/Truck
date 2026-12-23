@@ -528,8 +528,8 @@ function renderRouteHtml(baseHtml, route) {
       /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
       `<meta name="twitter:image" content="${escapeHtml(OG_IMAGE_URL)}" />`
     )
-    .replace('</head>', `    ${headInjections}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">\n${buildFallbackBody(route)}\n</div>`);
+    .replace('</head>', () => `    ${headInjections}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">\n${buildFallbackBody(route)}\n</div>`);
 
   return html;
 }

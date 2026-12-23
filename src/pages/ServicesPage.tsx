@@ -25,9 +25,9 @@ export function ServicesPage() {
   ];
 
   usePageSeo({
-    title: 'Mobile Truck & Trailer Repair Services Brampton | SRSS Truck and Trailer INC',
+    title: 'Mobile Truck Repair Services Brampton | SRSS Truck & Trailer',
     description:
-      'Explore 13 mobile heavy-duty truck and trailer repair services in Brampton, Ontario: diesel engine, DPF, SCR, brakes, air leaks, electrical, tyre puncture repair, tires, batteries, and scheduled maintenance.',
+      '13 mobile truck & trailer repair services in Brampton and the GTA: diesel engine, DPF, SCR, brakes, air leaks, electrical, tyres & maintenance.',
     canonicalPath: '/services/',
     breadcrumbs,
   });

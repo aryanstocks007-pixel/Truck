@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: 'Scheduled Maintenance', to: '/scheduled-truck-maintenance/' },
   { label: 'Fleet Services', to: '/fleet-truck-maintenance/' },
   { label: 'Service Areas', to: '/service-areas/' },
+  { label: 'Reviews', to: '/reviews/' },
   { label: 'Contact', to: '/contact/' },
 ];
 
@@ -96,7 +97,7 @@ export function Header() {
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden xl:flex items-center gap-4 2xl:gap-5 text-sm font-medium text-[#475569]"
+            className="hidden xl:flex items-center gap-3.5 2xl:gap-5 text-[13px] 2xl:text-sm font-medium text-[#475569]"
           >
             {NAV_LINKS.map((link) => {
               const active = isActive(link.to);

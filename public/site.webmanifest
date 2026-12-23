@@ -1,0 +1,18 @@
+{
+  "name": "SRSS Truck and Trailer INC",
+  "short_name": "SRSS Truck",
+  "description": "24/7 emergency mobile heavy-duty truck and trailer repair in Brampton and the Greater Toronto Area.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFD21F",
+  "lang": "en-CA",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

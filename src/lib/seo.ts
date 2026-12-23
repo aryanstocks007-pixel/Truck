@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { BUSINESS } from '../data/business';
+import { MEDIA } from '../data/media';
+import { SERVICES } from '../data/services';
 
 export interface BreadcrumbItem {
   name: string;
@@ -37,14 +39,20 @@ export function usePageSeo(config: PageSeoConfig) {
       ? config.canonicalPath
       : `/${config.canonicalPath}`;
     const canonicalUrl = `${origin}${normalizedPath}`;
+    const socialImageUrl = `${origin}${MEDIA.heroRoadside.src}`;
 
     document.title = config.title;
     setOrCreateMeta('meta[name="description"]', 'name', 'description', config.description);
     setOrCreateMeta('meta[property="og:title"]', 'property', 'og:title', config.title);
     setOrCreateMeta('meta[property="og:description"]', 'property', 'og:description', config.description);
     setOrCreateMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setOrCreateMeta('meta[property="og:image"]', 'property', 'og:image', socialImageUrl);
+    setOrCreateMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', MEDIA.heroRoadside.alt);
     setOrCreateMeta('meta[name="twitter:title"]', 'name', 'twitter:title', config.title);
     setOrCreateMeta('meta[name="twitter:description"]', 'name', 'twitter:description', config.description);
+    setOrCreateMeta('meta[name="twitter:image"]', 'name', 'twitter:image', socialImageUrl);
+    setOrCreateMeta('meta[name="geo.region"]', 'name', 'geo.region', 'CA-ON');
+    setOrCreateMeta('meta[name="geo.placename"]', 'name', 'geo.placename', 'Brampton, Ontario');
 
     if (config.noIndex) {
       setOrCreateMeta('meta[name="robots"]', 'name', 'robots', 'noindex, nofollow');
@@ -77,6 +85,7 @@ export function usePageSeo(config: PageSeoConfig) {
         '@id': `${origin}/#organization`,
         name: BUSINESS.name,
         url: origin,
+        image: socialImageUrl,
         telephone: [BUSINESS.phoneDisplay, BUSINESS.secondaryPhoneDisplay],
         address: {
           '@type': 'PostalAddress',
@@ -87,7 +96,7 @@ export function usePageSeo(config: PageSeoConfig) {
         },
         areaServed: {
           '@type': 'AdministrativeArea',
-          name: 'Brampton, Ontario, Canada',
+          name: 'Brampton & Greater Toronto Area, Ontario, Canada',
         },
       },
       {
@@ -95,8 +104,10 @@ export function usePageSeo(config: PageSeoConfig) {
         '@id': `${origin}/#localbusiness`,
         name: BUSINESS.name,
         description:
-          '24/7 mobile heavy-duty truck and trailer repair, tyre puncture repair, emergency roadside assistance, and scheduled on-site maintenance based at 156 Mill St S, Brampton, Ontario.',
+          '24/7 emergency mobile heavy-duty truck and trailer repair, tyre puncture repair, roadside assistance, and scheduled on-site maintenance at 156 Mill St S, Brampton, Ontario.',
         url: origin,
+        image: socialImageUrl,
+        hasMap: BUSINESS.googleMapsQueryUrl,
         telephone: [BUSINESS.phoneDisplay, BUSINESS.secondaryPhoneDisplay],
         address: {
           '@type': 'PostalAddress',
@@ -113,6 +124,18 @@ export function usePageSeo(config: PageSeoConfig) {
           { '@type': 'City', name: 'Milton' },
           { '@type': 'City', name: 'Caledon' },
         ],
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Mobile Heavy-Duty Truck & Trailer Repair Services',
+          itemListElement: SERVICES.map((service) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: service.name,
+              url: `${origin}/services/${service.slug}/`,
+            },
+          })),
+        },
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',

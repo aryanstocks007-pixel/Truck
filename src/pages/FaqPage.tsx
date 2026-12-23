@@ -16,9 +16,9 @@ export function FaqPage() {
   ];
 
   usePageSeo({
-    title: 'Frequently Asked Questions | Mobile Truck Repair Brampton | SRSS Truck and Trailer INC',
+    title: 'Mobile Truck Repair FAQs Brampton | SRSS Truck & Trailer',
     description:
-      'Answers to 14 common questions about SRSS Truck and Trailer INC 24/7 mobile truck repair, tyre puncture repair, emergency roadside assistance, scheduled maintenance, fleet enquiries, and Brampton/GTA service areas.',
+      'Answers on 24/7 emergency truck repair, tyre puncture service, scheduled maintenance, fleet support & Brampton/GTA coverage from SRSS Truck & Trailer INC.',
     canonicalPath: '/faq/',
     breadcrumbs,
     faqs: FAQS,

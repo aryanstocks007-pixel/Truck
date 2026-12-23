@@ -16,9 +16,9 @@ export function ServiceAreasPage() {
   ];
 
   usePageSeo({
-    title: 'Service Areas | Mobile Truck Repair Brampton & GTA | SRSS Truck and Trailer INC',
+    title: 'Truck Repair Service Areas: Brampton & GTA | SRSS INC',
     description:
-      'SRSS Truck and Trailer INC is located at 156 Mill St S, Brampton, Ontario and responds to mobile truck and trailer repair enquiries in Mississauga, Toronto, Vaughan, Milton, Caledon, and surrounding GTA areas, subject to confirmed coverage.',
+      '24/7 mobile truck & trailer repair based in Brampton, serving Mississauga, Toronto, Vaughan, Milton & Caledon by confirmed coverage. +1 438-225-4321.',
     canonicalPath: '/service-areas/',
     breadcrumbs,
   });

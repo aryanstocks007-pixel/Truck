@@ -6,6 +6,8 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  decoding?: 'sync' | 'async' | 'auto';
   fallbackLabel?: string;
 }
 
@@ -14,6 +16,8 @@ export function SafeImage({
   alt,
   className = '',
   loading = 'lazy',
+  fetchPriority = 'auto',
+  decoding = 'async',
   fallbackLabel = 'SRSS Truck and Trailer INC',
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
@@ -38,6 +42,8 @@ export function SafeImage({
       src={src}
       alt={alt}
       loading={loading}
+      fetchPriority={fetchPriority}
+      decoding={decoding}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

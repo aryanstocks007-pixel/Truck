@@ -20,6 +20,7 @@ const DATA_DIR = path.resolve(
 const ENQUIRIES_FILE = path.join(DATA_DIR, 'enquiries.json');
 const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');
 const ANALYTICS_FILE = path.join(DATA_DIR, 'analytics.json');
+const REVIEWS_FILE = path.join(DATA_DIR, 'reviews.json');
 
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
@@ -81,8 +82,34 @@ interface AnalyticsEvent {
   timestamp: string;
 }
 
+export interface StoredReview {
+  id: string;
+  authorName: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  serviceUsed: string;
+  comment: string;
+  createdAt: string;
+  source: 'submitted';
+}
+
 const VALID_TYPES = new Set(['emergency', 'maintenance', 'fleet', 'contact']);
 const VALID_STATUSES = new Set(['new', 'in_review', 'scheduled', 'completed']);
+const ALLOWED_REVIEW_SERVICES = new Set([
+  'Heavy-Duty Truck Repair',
+  'Mobile Diesel Engine Repair',
+  'Trailer Repair',
+  'DPF Repair and Regeneration',
+  'SCR System Repair',
+  'Truck Tire Service',
+  'Battery Boosting and Replacement',
+  'Brake and Drum Repair',
+  'Truck Electrical Repair',
+  'Air Leak and Air Suspension Repair',
+  'Steering Component Repair',
+  'General Truck Maintenance',
+  'Tyre Puncture Repair',
+  'General / Other',
+]);
 
 // Sliding window per-IP rate limiter
 const rateBuckets = new Map<string, number[]>();
@@ -228,7 +255,9 @@ export const SITEMAP_PATHS = [
   '/mobile-truck-repair-toronto/',
   '/mobile-truck-repair-vaughan/',
   '/mobile-truck-repair-milton/',
+  '/mobile-truck-repair-caledon/',
   '/faq/',
+  '/reviews/',
   '/contact/',
   '/diagnostics/',
   '/privacy-policy/',
@@ -493,6 +522,111 @@ export function createApiApp(): express.Express {
     events.unshift(entry);
     writeJsonAtomic(ANALYTICS_FILE, events.slice(0, 1000));
     res.status(204).end();
+  });
+
+  // Public Customer Reviews List
+  app.get('/api/reviews', (_req, res) => {
+    const reviews = readJsonFile<StoredReview[]>(REVIEWS_FILE, []);
+    res.json({ reviews });
+  });
+
+  // Public Customer Review Submission
+  app.post('/api/reviews', (req, res) => {
+    const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+    if (!checkRateLimit(`review:${ip}`, 10, 15 * 60 * 1000)) {
+      res.status(429).json({
+        error: 'Too many review submissions from this connection. Please try again later.',
+      });
+      return;
+    }
+
+    const body = req.body as Record<string, unknown>;
+    if (!body || typeof body !== 'object') {
+      res.status(400).json({ error: 'Invalid request payload.' });
+      return;
+    }
+
+    // Spam protection: honeypot field
+    if (typeof body.companyWebsite === 'string' && body.companyWebsite.trim().length > 0) {
+      res.status(400).json({ error: 'Unable to process submission.' });
+      return;
+    }
+
+    // Spam protection: minimum human interaction time (1.2 seconds)
+    const loadedAt = Number(body.formLoadedAt);
+    if (!Number.isFinite(loadedAt) || Date.now() - loadedAt < 1200) {
+      res.status(400).json({ error: 'Please review your entry and submit again.' });
+      return;
+    }
+
+    const authorName = sanitizeText(body.authorName, 80);
+    const serviceUsed = sanitizeText(body.serviceUsed, 100);
+    const comment = sanitizeText(body.comment, 1000);
+    const ratingNum = Number(body.rating);
+
+    if (authorName.length < 2) {
+      res.status(400).json({ error: 'Please enter your name (at least 2 characters).' });
+      return;
+    }
+    if (!Number.isInteger(ratingNum) || ratingNum < 1 || ratingNum > 5) {
+      res.status(400).json({ error: 'Please select a star rating between 1 and 5.' });
+      return;
+    }
+    if (!ALLOWED_REVIEW_SERVICES.has(serviceUsed)) {
+      res.status(400).json({ error: 'Please select a valid service from the list.' });
+      return;
+    }
+    if (comment.length < 10) {
+      res.status(400).json({ error: 'Please share a brief comment (at least 10 characters).' });
+      return;
+    }
+
+    const review: StoredReview = {
+      id: `rev-${crypto.randomUUID()}`,
+      authorName,
+      rating: ratingNum as 1 | 2 | 3 | 4 | 5,
+      serviceUsed,
+      comment,
+      createdAt: new Date().toISOString(),
+      source: 'submitted',
+    };
+
+    const existing = readJsonFile<StoredReview[]>(REVIEWS_FILE, []);
+    existing.unshift(review);
+    writeJsonAtomic(REVIEWS_FILE, existing.slice(0, 500));
+
+    res.status(201).json({ ok: true, review });
+  });
+
+  // Protected Admin Customer Reviews List
+  app.get('/api/admin/reviews', (req, res) => {
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : undefined;
+    if (!verifySessionToken(token)) {
+      res.status(401).json({ error: 'Unauthorized. Please sign in.' });
+      return;
+    }
+    const reviews = readJsonFile<StoredReview[]>(REVIEWS_FILE, []);
+    res.json({ reviews });
+  });
+
+  // Protected Admin Review Removal
+  app.delete('/api/admin/reviews/:id', (req, res) => {
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : undefined;
+    if (!verifySessionToken(token)) {
+      res.status(401).json({ error: 'Unauthorized. Please sign in.' });
+      return;
+    }
+    const id = sanitizeText(req.params.id, 100);
+    const reviews = readJsonFile<StoredReview[]>(REVIEWS_FILE, []);
+    const filtered = reviews.filter((item) => item.id !== id);
+    if (filtered.length === reviews.length) {
+      res.status(404).json({ error: 'Review not found.' });
+      return;
+    }
+    writeJsonAtomic(REVIEWS_FILE, filtered);
+    res.json({ ok: true, removedId: id });
   });
 
   // Admin Dispatch Portal Auth Status

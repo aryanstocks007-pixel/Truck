@@ -131,6 +131,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/reviews/" className="inline-block py-1 hover:text-[#101418] transition-colors">
+                  Customer Reviews
+                </Link>
+              </li>
+              <li>
                 <Link to="/faq/" className="inline-block py-1 hover:text-[#101418] transition-colors">
                   Frequently Asked Questions
                 </Link>

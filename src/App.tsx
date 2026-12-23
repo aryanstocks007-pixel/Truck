@@ -14,6 +14,7 @@ import { FleetMaintenancePage } from './pages/FleetMaintenancePage';
 import { ServiceAreasPage } from './pages/ServiceAreasPage';
 import { LocationDetailPage } from './pages/LocationDetailPage';
 import { FaqPage } from './pages/FaqPage';
+import { ReviewsPage } from './pages/ReviewsPage';
 import { ContactPage } from './pages/ContactPage';
 import { DiagnosticsHubPage } from './pages/DiagnosticsHubPage';
 import { DispatchPortalPage } from './pages/DispatchPortalPage';
@@ -187,9 +188,20 @@ export default function App() {
               path="/mobile-truck-repair-milton/"
               element={<LocationDetailPage slug="mobile-truck-repair-milton" />}
             />
+            <Route
+              path="/mobile-truck-repair-caledon"
+              element={<LocationDetailPage slug="mobile-truck-repair-caledon" />}
+            />
+            <Route
+              path="/mobile-truck-repair-caledon/"
+              element={<LocationDetailPage slug="mobile-truck-repair-caledon" />}
+            />
 
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/faq/" element={<FaqPage />} />
+
+            <Route path="/reviews" element={<ReviewsPage />} />
+            <Route path="/reviews/" element={<ReviewsPage />} />
 
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/contact/" element={<ContactPage />} />

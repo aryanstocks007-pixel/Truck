@@ -4,37 +4,25 @@
   functions = "netlify/functions"
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 
 [functions]
   node_bundler = "esbuild"
 
-# Route API and dynamic SEO endpoints to the Netlify Function
+# Route API endpoints to the Netlify Function
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/api/api/:splat"
   status = 200
   force = true
 
-[[redirects]]
-  from = "/robots.txt"
-  to = "/.netlify/functions/api/robots.txt"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/sitemap.xml"
-  to = "/.netlify/functions/api/sitemap.xml"
-  status = 200
-  force = true
-
-# SPA client-side routing fallback for all React Router pages
+# SPA fallback runs only when no prerendered static file exists
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
 
-# Security and caching headers
+# Security headers
 [[headers]]
   for = "/*"
   [headers.values]
@@ -42,6 +30,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
 
+# Cache tuning for Core Web Vitals & crawler efficiency
 [[headers]]
   for = "/assets/*"
   [headers.values]
@@ -50,4 +39,24 @@
 [[headers]]
   for = "/src/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/favicon.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/site.webmanifest"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

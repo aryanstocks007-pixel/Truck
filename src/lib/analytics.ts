@@ -32,7 +32,8 @@ export type ConversionEventName =
   | 'emergency_enquiry_submit'
   | 'scheduled_maintenance_submit'
   | 'fleet_enquiry_submit'
-  | 'contact_form_submit';
+  | 'contact_form_submit'
+  | 'review_submitted';
 
 export function trackConversionEvent(
   event: ConversionEventName,

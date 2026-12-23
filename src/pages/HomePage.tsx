@@ -8,9 +8,7 @@ import {
   ShieldAlert,
   CalendarClock,
   MapPin,
-  Truck,
   Cpu,
-  MessageSquare,
   MessageCircle,
 } from 'lucide-react';
 import { BUSINESS } from '../data/business';
@@ -24,6 +22,7 @@ import { SafeImage } from '../components/SafeImage';
 import { ServiceCard } from '../components/ServiceCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { ConversionBanner } from '../components/ConversionBanner';
+import { HomeReviewsSection } from '../components/HomeReviewsSection';
 
 const TRUST_ITEMS = [
   {
@@ -100,9 +99,9 @@ export function HomePage() {
   const homeFaqs = FAQS.filter((item) => item.featuredOnHome);
 
   usePageSeo({
-    title: '24/7 Mobile Truck & Trailer Repair Brampton | SRSS Truck and Trailer INC',
+    title: '24/7 Emergency Truck Repair Brampton | SRSS Truck & Trailer',
     description:
-      'SRSS Truck and Trailer INC provides 24/7 mobile heavy-duty truck and trailer repair, tyre puncture repair, emergency roadside assistance, and scheduled on-site maintenance at 156 Mill St S, Brampton, Ontario. Call +1 438-225-4321 or +1 742-688-1287.',
+      '24/7 emergency mobile truck & trailer repair in Brampton and the GTA. Roadside diesel, brake, air, battery & tyre puncture help. Call +1 438-225-4321.',
     canonicalPath: '/',
     faqs: homeFaqs,
   });
@@ -190,6 +189,8 @@ export function HomePage() {
                   src={MEDIA.heroRoadside.src}
                   alt={MEDIA.heroRoadside.alt}
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
                   className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-xs border-t-4 border-[#FFD21F] px-4 sm:px-5 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
@@ -620,41 +621,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 10: CUSTOMER REVIEWS & FEEDBACK (VERIFIED NEUTRAL STATE) */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-bold tracking-wider text-[#8A6800]">
-              Customer Feedback · Google Reviews Ready
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#101418]">
-              WHAT OUR CUSTOMERS SAY.
-            </h2>
-            <div className="p-6 sm:p-8 rounded bg-[#F6F8FA] border border-slate-200 flex flex-col sm:flex-row items-start gap-5">
-              <div className="w-11 h-11 rounded bg-[#FFD21F] flex items-center justify-center shrink-0">
-                <MessageSquare className="w-5 h-5 text-[#101418]" aria-hidden="true" />
-              </div>
-              <div className="space-y-3">
-                <p className="text-base sm:text-lg text-[#101418] font-semibold">
-                  Your feedback helps us continue improving our service.
-                </p>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  Verified customer reviews will be published here once connected to the official SRSS Truck and Trailer INC Google Business Profile. We never display fabricated testimonials or unverified ratings.
-                </p>
-                <div className="pt-1 flex flex-wrap items-center gap-4 text-xs text-[#475569]">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[#101418]">
-                    <Truck className="w-3.5 h-3.5 text-[#8A6800]" aria-hidden="true" />
-                    Serving Brampton &amp; confirmed GTA commercial operators
-                  </span>
-                  <Link to="/contact/" className="text-[#8A6800] font-bold hover:underline">
-                    Share feedback with our team →
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* SECTION 10: CUSTOMER REVIEWS & SUBMISSION */}
+      <HomeReviewsSection />
 
       {/* SECTION 11: HOMEPAGE FAQ SECTION */}
       <section className="py-16 lg:py-24 bg-white">

@@ -19,9 +19,9 @@ export function EmergencyRepairPage() {
   ];
 
   usePageSeo({
-    title: '24/7 Emergency Mobile Truck Repair Brampton | SRSS Truck and Trailer INC',
+    title: '24/7 Emergency Roadside Truck Repair Brampton | SRSS INC',
     description:
-      '24/7 emergency mobile truck and trailer repair and tyre puncture assistance in Brampton, Ontario. Call +1 438-225-4321 or +1 742-688-1287 or submit an urgent roadside enquiry.',
+      'Urgent 24/7 mobile truck & trailer breakdown repair in Brampton and the GTA. Tyre punctures, air leaks, batteries & diesel. Call +1 438-225-4321.',
     canonicalPath: '/emergency-truck-repair-brampton/',
     breadcrumbs,
     serviceSchema: {

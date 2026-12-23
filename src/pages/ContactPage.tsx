@@ -18,9 +18,9 @@ export function ContactPage() {
   ];
 
   usePageSeo({
-    title: 'Contact SRSS Truck and Trailer INC | 156 Mill St S, Brampton',
+    title: 'Contact SRSS Truck & Trailer INC | 156 Mill St S, Brampton',
     description:
-      'Contact SRSS Truck and Trailer INC at 156 Mill St S, Brampton, Ontario 24/7 at +1 438-225-4321 or +1 742-688-1287 for emergency roadside repair, tyre puncture repair, scheduled maintenance, or fleet enquiries.',
+      'Call +1 438-225-4321 or +1 742-688-1287 24/7 for mobile truck & trailer repair from 156 Mill St S, Brampton, ON. Emergency & scheduled enquiries.',
     canonicalPath: '/contact/',
     breadcrumbs,
   });

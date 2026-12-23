@@ -269,10 +269,60 @@ export const LOCATION_PAGES: LocationPageData[] = [
       },
     ],
   },
+  {
+    slug: 'mobile-truck-repair-caledon',
+    city: 'Caledon',
+    regionLabel: 'Peel Region · Subject to Confirmed Coverage',
+    isPrimary: false,
+    seoTitle: '24/7 Mobile Truck Repair Caledon ON | SRSS Truck & Trailer',
+    metaDescription:
+      '24/7 emergency mobile truck and trailer repair enquiries for Caledon, Mayfield Rd, and Highway 10. Brampton-based SRSS: +1 438-225-4321.',
+    h1: 'MOBILE TRUCK & TRAILER REPAIR SUPPORT FOR CALEDON.',
+    introParagraphs: [
+      'Positioned directly north of Brampton along Highway 10, Mayfield Road, Airport Road, and Highway 50, Caledon handles heavy regional transport and aggregate and logistics traffic heading across Peel Region.',
+      'From our Brampton base at 156 Mill St S, SRSS Truck and Trailer INC responds to 24/7 emergency roadside enquiries and scheduled on-site maintenance requests in Caledon, subject to confirmed service coverage.',
+    ],
+    corridorContext: [
+      'Highway 10, Mayfield Road & Hurontario Street north approaches',
+      'Airport Road & Highway 50 freight routes into Bolton and Caledon East',
+      'Industrial yards, construction depots, and commercial truck staging lots',
+      'Scheduled yard maintenance across northern Peel Region',
+    ],
+    localNeeds: [
+      {
+        title: 'Emergency Breakdowns North of Brampton',
+        detail:
+          'Operators stopped along Mayfield Road, Highway 10, or Airport Road can call +1 438-225-4321 or +1 742-688-1287 24/7 to discuss roadside availability for tyres, batteries, air leaks, and mechanical faults.',
+      },
+      {
+        title: 'Tyre Puncture & Brake Support',
+        detail:
+          'Heavy construction and distribution traffic increases puncture and brake wear. Request on-site inspection for commercial tyre punctures, air brake chambers, or leaking airlines where safe.',
+      },
+      {
+        title: 'Scheduled On-Site Fleet Checks',
+        detail:
+          'Caledon trucking businesses and yard managers can schedule planned mobile maintenance appointments directly at their depot to keep equipment inspection-ready.',
+      },
+    ],
+    coverageNote:
+      'SRSS Truck and Trailer INC operates from 156 Mill St S, Brampton, Ontario. Coverage for Caledon and northern Peel locations is confirmed when you contact our team.',
+    faqs: [
+      {
+        question: 'Do you cover Mayfield Road and Highway 10 in Caledon?',
+        answer:
+          'Yes, subject to confirmed coverage, safe roadside clearance, and technician availability. Call +1 438-225-4321 with your exact location for quick confirmation.',
+      },
+      {
+        question: 'Can you visit a commercial yard in Caledon or Bolton for maintenance?',
+        answer:
+          'We welcome scheduled mobile maintenance enquiries for trucks and trailers parked at Caledon and Bolton industrial yards.',
+      },
+    ],
+  },
 ];
 
 export const OTHER_SURROUNDING_AREAS = [
-  { name: 'Caledon', note: 'Highway 10, Mayfield Road & industrial yards (subject to confirmed coverage)' },
   { name: 'Georgetown', note: 'Halton Hills commercial routes & Highway 7 approaches (subject to confirmed coverage)' },
   { name: 'Bolton', note: 'Highway 50 industrial corridor & logistics facilities (subject to confirmed coverage)' },
   { name: 'Etobicoke', note: 'Highway 427, Queensway & Rexdale commercial zones (subject to confirmed coverage)' },
